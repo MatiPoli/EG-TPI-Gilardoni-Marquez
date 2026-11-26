@@ -16,7 +16,7 @@ if ($pagina < 1) {
 }
 $offset = ($pagina - 1) * $limite;
 
-$condiciones = ["v.asientosDisponibles > 0", "v.fechaSalidaVuelo >= CURDATE()"];
+$condiciones = ["v.asientosDisponibles > 0", "TIMESTAMP(v.fechaSalidaVuelo, v.horaSalidaVuelo) >= NOW()"];
 $params = [];
 $tipos = "";
 
