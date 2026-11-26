@@ -128,7 +128,7 @@ require '../includes/header.php';
                                             <?php endif; ?>
 
                                             <?php if ($row['estadoReserva'] == 'confirmada'): ?>
-                                                <a href="imprimir_ticket.php?id=<?= $row['codReserva']; ?>" class="btn btn-sm btn-secondary" target="_blank">Imprimir</a>
+                                                <a href="imprimir_ticket.php?id=<?= $row['codReserva']; ?>" class="btn btn-sm btn-secondary" target="_blank">Imprimir <span class="visually-hidden">(se abre en una ventana nueva)</span></a>
                                             <?php endif; ?>
                                         </td>
                                     </tr>
