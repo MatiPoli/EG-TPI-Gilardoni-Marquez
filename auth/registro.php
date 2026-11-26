@@ -147,11 +147,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
                     <div class="col-md-6">
                         <label for="password" class="form-label">Contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
-                        <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                        <div class="input-group">
+                            <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                            <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password" aria-label="Mostrar contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <label for="password_confirm" class="form-label">Repetir contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
-                        <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                        <div class="input-group">
+                            <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                            <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password_confirm" aria-label="Mostrar contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="col-12 mt-4 text-center">
                         <button type="submit" class="btn btn-primary px-5">Registrarme</button>

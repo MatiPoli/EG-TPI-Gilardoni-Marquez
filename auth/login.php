@@ -88,7 +88,12 @@ require '../includes/header.php';
                     </div>
                     <div class="mb-4">
                         <label for="password" class="form-label">Contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
-                        <input type="password" id="password" class="form-control" name="password" autocomplete="current-password" required maxlength="8" <?= $error ? 'aria-describedby="login-error"' : ''; ?>>
+                        <div class="input-group">
+                            <input type="password" id="password" class="form-control" name="password" autocomplete="current-password" required maxlength="8" <?= $error ? 'aria-describedby="login-error"' : ''; ?>>
+                            <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password" aria-label="Mostrar contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="d-grid mb-3">
                         <button type="submit" class="btn btn-primary">Ingresar</button>

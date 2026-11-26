@@ -40,5 +40,19 @@
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+            const input = document.getElementById(button.getAttribute('aria-controls'));
+            const icon = button.querySelector('i');
+
+            button.addEventListener('click', () => {
+                const isVisible = input.type === 'password';
+                input.type = isVisible ? 'text' : 'password';
+                button.setAttribute('aria-label', isVisible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+                icon.classList.toggle('bi-eye', !isVisible);
+                icon.classList.toggle('bi-eye-slash', isVisible);
+            });
+        });
+    </script>
 </body>
 </html>
