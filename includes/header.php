@@ -23,8 +23,8 @@
                 </button>
                 <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
                     <ul class="navbar-nav mb-2 mb-lg-0 text-center text-lg-start">
-                        <li class="nav-item"><a class="nav-link" href="/tpi/public/buscar_vuelos.php">Buscar Vuelos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/tpi/public/novedades.php">Novedades</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="/tpi/public/buscar_vuelos.php">Buscar Vuelos</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="/tpi/public/novedades.php">Novedades</a></li>
                     </ul>
                     <ul class="navbar-nav align-items-center mb-2 mb-lg-0">
                         <?php 

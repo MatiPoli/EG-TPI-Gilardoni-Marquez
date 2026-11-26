@@ -29,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif ($phone === '' || !preg_match('/^[0-9+\s().-]{6,20}$/', $phone)) {
         $message = "Ingresá un teléfono válido de entre 6 y 20 caracteres.";
         $message_type = "danger";
-    } elseif (strlen($password) < 8 || strlen($password) > 8) {
-        $message = "La contraseña debe tener exactamente 8 caracteres.";
+    } elseif (strlen($password) < 8 || strlen($password) > 100) {
+        $message = "La contraseña debe tener entre 8 y 100 caracteres.";
         $message_type = "danger";
     } elseif ($password !== $password_confirm) {
         $message = "Las contraseñas no coinciden.";
@@ -148,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <div class="col-md-6">
                         <label for="password" class="form-label">Contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                         <div class="input-group">
-                            <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                            <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="100" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
                             <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password" aria-label="Mostrar contraseña">
                                 <i class="bi bi-eye" aria-hidden="true"></i>
                             </button>
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <div class="col-md-6">
                         <label for="password_confirm" class="form-label">Repetir contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                         <div class="input-group">
-                            <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
+                            <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="100" <?= $message ? 'aria-describedby="registro-mensaje"' : ''; ?>>
                             <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password_confirm" aria-label="Mostrar contraseña">
                                 <i class="bi bi-eye" aria-hidden="true"></i>
                             </button>

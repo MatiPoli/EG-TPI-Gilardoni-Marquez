@@ -7,6 +7,18 @@ html, body {
     overflow-x: clip;
 }
 
+a:not(.nav-link,.btn):visited {
+  color: #a90dfd;
+}
+
+a:hover {
+  color: #0a58ca;
+}
+
+a:visited {
+  color: inherit;
+}
+
 .saltar-contenido {
     position: fixed;
     top: 0;

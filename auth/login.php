@@ -12,8 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Ingresa un correo electrónico válido.';
-    } elseif ($password === '' || strlen($password) > 8) {
-        $error = 'Ingresa una contraseña válida de hasta 8 caracteres.';
+    } elseif ($password === '' || strlen($password) > 100) {
+        $error = 'Ingresa una contraseña válida de hasta 100 caracteres.';
     } else {
         $stmt = $conexion->prepare("SELECT codUsuario, nombreUsuario, tipoUsuario, claveUsuario, estadoUsuario, codAerolinea FROM USUARIOS WHERE emailUsuario = ?");
         $stmt->bind_param("s", $email);
@@ -89,7 +89,7 @@ require '../includes/header.php';
                     <div class="mb-4">
                         <label for="password" class="form-label">Contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                         <div class="input-group">
-                            <input type="password" id="password" class="form-control" name="password" autocomplete="current-password" required maxlength="8" <?= $error ? 'aria-describedby="login-error"' : ''; ?>>
+                            <input type="password" id="password" class="form-control" name="password" autocomplete="current-password" required maxlength="100" <?= $error ? 'aria-describedby="login-error"' : ''; ?>>
                             <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password" aria-label="Mostrar contraseña">
                                 <i class="bi bi-eye" aria-hidden="true"></i>
                             </button>

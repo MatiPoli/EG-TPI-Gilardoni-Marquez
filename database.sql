@@ -4,7 +4,7 @@ USE aerolinea_bd;
 CREATE TABLE USUARIOS (
     codUsuario INT AUTO_INCREMENT PRIMARY KEY,
     nombreUsuario VARCHAR(100) NOT NULL,
-    claveUsuario VARCHAR(8) NOT NULL,
+    claveUsuario VARCHAR(100) NOT NULL,
     tipoUsuario ENUM('administrador', 'ceo', 'usuario') NOT NULL,
     emailUsuario VARCHAR(100) NOT NULL UNIQUE,
     telefonoUsuario VARCHAR(20) NOT NULL
