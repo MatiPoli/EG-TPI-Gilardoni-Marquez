@@ -18,7 +18,7 @@ if ($id > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
         $origen = $data['origenVuelo'];
         $destino = $data['destinoVuelo'];
         $fechaSalida = $data['fechaSalidaVuelo'];
-        $horaSalida = $data['horaSalidaVuelo'];
+        $horaSalida = substr($data['horaSalidaVuelo'], 0, 5);
         $precio = $data['precioVuelo'];
         $asientosDisponibles = $data['asientosDisponibles'];
     } else {
@@ -40,12 +40,16 @@ $valores = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $camposTexto = [
+    $camposFormulario = [
         'origen',
         'destino',
+        'fechaSalidaVuelo',
+        'horaSalidaVuelo',
+        'precioVuelo',
+        'asientosDisponibles',
     ];
 
-    foreach ($camposTexto as $campo) {
+    foreach ($camposFormulario as $campo) {
         if (isset($_POST[$campo]) && is_string($_POST[$campo])) {
             $valores[$campo] = trim($_POST[$campo]);
         }
@@ -78,9 +82,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores['precioVuelo'] = 'Ingresá un precio válido en formato argentino, con hasta dos decimales.';
     }
 
-    if ($valores['asientosDisponibles'] === '' || filter_var($valores['asientosDisponibles'], FILTER_VALIDATE_INT) === false
-        || (int) $valores['asientosDisponibles'] < 19 || (int) $valores['asientosDisponibles'] > 853) {
-        $errores['asientosDisponibles'] = 'Ingresá un número entero entre 19  y 853.';
+    $asientosValidos = filter_var(
+        $valores['asientosDisponibles'],
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+    if ($asientosValidos === false) {
+        $errores['asientosDisponibles'] = 'Ingresá un número entero mayor a cero.';
     }
 
     $alerta = empty($errores)
@@ -238,10 +246,10 @@ require '../../includes/header.php';
                                 id="asientosDisponibles"
                                 name="asientosDisponibles"
                                    value="<?= htmlspecialchars($valores['asientosDisponibles'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>"
-                                   min="19" max="853" step="1" required
+                                   min="1" step="1" required
                                    aria-describedby="asientosDisponibles-ayuda<?= isset($errores['asientosDisponibles']) ? ' asientosDisponibles-error' : ''; ?>"
                                    <?= isset($errores['asientosDisponibles']) ? 'aria-invalid="true"' : ''; ?>>
-                            <div id="asientosDisponibles-ayuda" class="form-text">Ingresá un número entero entre 19 y 853.</div>
+                            <div id="asientosDisponibles-ayuda" class="form-text">Ingresá un número entero mayor a cero.</div>
                             <?php if (isset($errores['asientosDisponibles'])): ?>
                                 <div id="asientosDisponibles-error" class="invalid-feedback d-block">
                                     Error: <?= htmlspecialchars($errores['asientosDisponibles'], ENT_QUOTES, 'UTF-8'); ?>
