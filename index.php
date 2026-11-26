@@ -15,6 +15,7 @@ require 'includes/header.php';
     <?php endif; ?>
 
     <div id="carruselInicio" class="carousel slide mb-4 shadow-sm rounded overflow-hidden position-relative"
+        data-bs-ride="carousel"
         role="region" aria-label="Destinos destacados" aria-roledescription="carrusel">
         
         <div class="carrousel-text position-absolute top-50 start-50 translate-middle text-center p-4 bg-white bg-opacity-75 rounded shadow">
@@ -44,6 +45,11 @@ require 'includes/header.php';
         <button class="carousel-control-next" type="button" data-bs-target="#carruselInicio" data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Siguiente</span>
+        </button>
+        <button id="alternarCarrusel" class="btn btn-dark position-absolute bottom-0 start-50 translate-middle-x mb-3 z-2"
+            type="button" aria-controls="carruselInicio" aria-label="Pausar carrusel">
+            <i class="bi bi-pause-fill" aria-hidden="true"></i>
+            <span class="visually-hidden">Pausar carrusel</span>
         </button>
     </div>
     
@@ -83,5 +89,29 @@ require 'includes/header.php';
     </div>
 
 </div>
+
+<script>
+    const carouselElement = document.getElementById('carruselInicio');
+    const carouselToggle = document.getElementById('alternarCarrusel');
+    let carouselIsPaused = false;
+
+    carouselToggle.addEventListener('click', () => {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(carouselElement);
+        const label = carouselIsPaused ? 'Pausar carrusel' : 'Reanudar carrusel';
+
+        if (carouselIsPaused) {
+            carousel.cycle();
+        } else {
+            carousel.pause();
+        }
+
+        carouselIsPaused = !carouselIsPaused;
+        carouselToggle.setAttribute('aria-label', label);
+        carouselToggle.querySelector('span').textContent = label;
+        carouselToggle.querySelector('i').className = carouselIsPaused
+            ? 'bi bi-play-fill'
+            : 'bi bi-pause-fill';
+    });
+</script>
 
 <?php require 'includes/footer.php'; ?>
