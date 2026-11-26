@@ -119,3 +119,40 @@ VALUES
     ((SELECT codUsuario FROM USUARIOS WHERE emailUsuario = 'usuario@viajair.test'),
         (SELECT codVuelo FROM VUELOS WHERE origenVuelo = 'Santiago' AND destinoVuelo = 'Lima' AND fechaSalidaVuelo = '2026-11-20'),
         1, '2026-10-22', 180000.00, 'cancelada');
+
+INSERT INTO AEROLINEAS
+    (nombreAerolinea, codigoIATA, descripcionAerolinea, codPais)
+VALUES
+    ('Aerolínea Demo', 'DEM', 'Aerolínea de prueba sin promociones.', 'AR');
+
+INSERT INTO VUELOS
+    (codAerolinea, origenVuelo, destinoVuelo, fechaSalidaVuelo, horaSalidaVuelo, precioVuelo, asientosDisponibles)
+VALUES
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'ARG'),
+        'Rosario', 'Buenos Aires', '2026-12-10', '08:30:00', 55000.00, 120),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'ARG'),
+        'Buenos Aires', 'Bariloche', '2026-12-18', '10:00:00', 110000.00, 80),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'ARG'),
+        'Rosario', 'Mendoza', '2027-01-12', '12:15:00', 78000.00, 90),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'LAN'),
+        'Santiago', 'Lima', '2026-12-14', '14:15:00', 190000.00, 150),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'LAN'),
+        'Buenos Aires', 'Santiago', '2027-01-20', '09:00:00', 160000.00, 100),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'IBE'),
+        'Madrid', 'Barcelona', '2026-12-22', '07:45:00', 85000.00, 100),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'DEM'),
+        'Rosario', 'Córdoba', '2026-12-12', '09:00:00', 65000.00, 80),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'DEM'),
+        'Córdoba', 'Mendoza', '2026-12-20', '13:30:00', 72000.00, 70),
+    ((SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'DEM'),
+        'Buenos Aires', 'Salta', '2027-01-15', '11:00:00', 98000.00, 90);
+
+INSERT INTO PROMOCIONES
+    (descripcionPromocion, descuentoPromocion, codAerolinea, estadoPromocion)
+VALUES
+    ('15% de descuento en vuelos nacionales de diciembre.', 15.00,
+        (SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'ARG'), 'aprobada'),
+    ('10% de descuento en vuelos regionales de verano.', 10.00,
+        (SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'LAN'), 'aprobada'),
+    ('20% de descuento en vuelos seleccionados a España.', 20.00,
+        (SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'IBE'), 'aprobada');
