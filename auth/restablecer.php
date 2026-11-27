@@ -36,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['password'])) {
     if (!$is_valid_token) {
         $message = "El enlace de recuperación es inválido o ya expiró.";
         $message_type = "danger";
-    } elseif (strlen($password) < 8 || strlen($password) > 8) {
-        $message = 'La contraseña debe tener exactamente 8 caracteres.';
+    } elseif (strlen($password) < 8 || strlen($password) > 100) {
+        $message = 'La contraseña debe tener entre 8 y 100 caracteres.';
         $message_type = 'danger';
     } elseif ($password !== $password_confirm) {
         $message = "Las contraseñas no coinciden.";
@@ -91,17 +91,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['password'])) {
                         <div class="mb-3">
                             <label for="password" class="form-label">Nueva contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                             <div class="input-group">
-                                <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" aria-describedby="password-ayuda">
+                                <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" required minlength="8" maxlength="100" aria-describedby="password-ayuda">
                                 <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password" aria-label="Mostrar contraseña">
                                     <i class="bi bi-eye" aria-hidden="true"></i>
                                 </button>
                             </div>
-                            <div id="password-ayuda" class="form-text">La contraseña debe tener exactamente 8 caracteres.</div>
+                            <div id="password-ayuda" class="form-text">La contraseña debe tener entre 8 y 100 caracteres.</div>
                         </div>
                         <div class="mb-4">
                             <label for="password_confirm" class="form-label">Repetir contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                             <div class="input-group">
-                                <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="8" aria-describedby="password-confirm-ayuda">
+                                <input type="password" id="password_confirm" name="password_confirm" class="form-control" autocomplete="new-password" required minlength="8" maxlength="100" aria-describedby="password-confirm-ayuda">
                                 <button type="button" class="btn btn-outline-secondary" data-toggle-password aria-controls="password_confirm" aria-label="Mostrar contraseña">
                                     <i class="bi bi-eye" aria-hidden="true"></i>
                                 </button>

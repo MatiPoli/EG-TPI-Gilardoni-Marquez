@@ -55,10 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'){
         
         $asunto = "Nueva Consulta";
 
-        $headersmail = "MIME-Version: 1.0\r\n";
-        $headersmail .= "Content-type: text/html; charset=utf-8\r\n";
-        $headersmail .= "From: Contacto ViajAir <contacto@viajair.com>\r\n";
-
         $emailSeguro = htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $consultaSegura = nl2br(
         htmlspecialchars($consulta, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')

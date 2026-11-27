@@ -92,10 +92,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </html>
                 ";
                 
-                $headers  = "MIME-Version: 1.0\r\n"; 
-                $headers .= "Content-type: text/html; charset=utf-8\r\n"; 
-                $headers .= "From: ViajAir <no-reply@viajair.com>\r\n"; 
-
                 $correo_enviado = enviarCorreo($email, $name, $subject, $body);
 
                 if ($correo_enviado) {

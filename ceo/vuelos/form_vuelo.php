@@ -7,10 +7,11 @@ $id = $_SERVER['REQUEST_METHOD'] === 'POST'
     ? filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT)
     : filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $id = ($id && $id > 0) ? $id : 0;
+$codAerolinea = (int) $_SESSION['codAerolinea'];
 
 if ($id > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
-    $stmt = $conexion->prepare("SELECT * FROM VUELOS WHERE codVuelo = ?");
-    $stmt->bind_param("i", $id);
+    $stmt = $conexion->prepare("SELECT * FROM VUELOS WHERE codVuelo = ? AND codAerolinea = ?");
+    $stmt->bind_param("ii", $id, $codAerolinea);
     $stmt->execute();
     $data = $stmt->get_result()->fetch_assoc();
     
@@ -96,7 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         : ['tipo' => 'danger', 'mensaje' => 'Revisá los campos marcados y volvé a intentar.'];
 
     if (!$errores) {
-        $codAerolinea = (int) $_SESSION['codAerolinea'];
         $precioGuardado = str_replace(',', '.', str_replace('.', '', $valores['precioVuelo']));
         $origenGuardado = $valores['origen'];
         $destinoGuardado = $valores['destino'];

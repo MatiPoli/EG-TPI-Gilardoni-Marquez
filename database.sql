@@ -79,12 +79,12 @@ VALUES
 INSERT INTO USUARIOS
     (nombreUsuario, claveUsuario, tipoUsuario, estadoUsuario, codAerolinea, emailUsuario, telefonoUsuario)
 VALUES
-    ('Administrador de prueba', '81dc9bdb52d04dc20036dbd8313ed055', 'administrador', 'activo', NULL, 'admin@viajair.test', '3415550001'),
-    ('CEO de prueba', '81dc9bdb52d04dc20036dbd8313ed055', 'ceo', 'activo',
+    ('Administrador de prueba', '25d55ad283aa400af464c76d713c07ad', 'administrador', 'activo', NULL, 'admin@viajair.test', '3415550001'),
+    ('CEO de prueba', '25d55ad283aa400af464c76d713c07ad', 'ceo', 'activo',
         (SELECT codAerolinea FROM AEROLINEAS WHERE codigoIATA = 'ARG'),
         'ceo@viajair.test', '3415550002'),
-    ('Pasajero de prueba', '81dc9bdb52d04dc20036dbd8313ed055', 'usuario', 'activo', NULL, 'usuario@viajair.test', '3415550003'),
-    ('CEO pendiente de prueba', '81dc9bdb52d04dc20036dbd8313ed055', 'ceo', 'pendiente', NULL, 'ceo.pendiente@viajair.test', '3415550004');
+    ('Pasajero de prueba', '25d55ad283aa400af464c76d713c07ad', 'usuario', 'activo', NULL, 'usuario@viajair.test', '3415550003'),
+    ('CEO pendiente de prueba', '25d55ad283aa400af464c76d713c07ad', 'ceo', 'pendiente', NULL, 'ceo.pendiente@viajair.test', '3415550004');
 
 INSERT INTO VUELOS
     (codAerolinea, origenVuelo, destinoVuelo, fechaSalidaVuelo, horaSalidaVuelo, precioVuelo, asientosDisponibles)

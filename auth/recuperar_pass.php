@@ -71,10 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </html>
         ";
         
-        $headers  = "MIME-Version: 1.0\r\n"; 
-        $headers .= "Content-type: text/html; charset=utf-8\r\n"; 
-        $headers .= "From: Soporte ViajAir <soporte@viajair.com>\r\n"; 
-
         enviarCorreo($email, $user['nombreUsuario'], $subject, $body);
 
         $message = "Si el correo ingresado se encuentra registrado, recibirás un enlace con las instrucciones para restablecer tu clave.";
