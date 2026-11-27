@@ -6,8 +6,9 @@ require '../includes/header.php';
 $message = '';
 $message_type = '';
 $is_valid_token = false;
+$user_id = null;
 
-if (isset($_GET['token'])) {
+if (isset($_GET['token']) && is_string($_GET['token']) && $_GET['token'] !== '') {
     $token = $_GET['token'];
 
     $stmt = $conexion->prepare("SELECT codUsuario FROM USUARIOS WHERE tokenRecuperacion = ?");
@@ -18,7 +19,7 @@ if (isset($_GET['token'])) {
     if ($result->num_rows === 1) {
         $is_valid_token = true;
         $user = $result->fetch_assoc();
-        $user_id = $user['codUsuario'];
+        $user_id = (int)$user['codUsuario'];
     } else {
         $message = "El enlace de recuperación es inválido o ya expiró.";
         $message_type = "danger";
@@ -31,28 +32,30 @@ if (isset($_GET['token'])) {
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['password'])) {
     $password = is_string($_POST['password']) ? $_POST['password'] : '';
     $password_confirm = is_string($_POST['password_confirm'] ?? null) ? $_POST['password_confirm'] : '';
-    $id = filter_input(INPUT_POST, 'user_id', FILTER_VALIDATE_INT);
 
-    if (!$id) {
-        $message = 'La solicitud no es válida.';
-        $message_type = 'danger';
+    if (!$is_valid_token) {
+        $message = "El enlace de recuperación es inválido o ya expiró.";
+        $message_type = "danger";
     } elseif (strlen($password) < 8 || strlen($password) > 8) {
         $message = 'La contraseña debe tener exactamente 8 caracteres.';
         $message_type = 'danger';
     } elseif ($password !== $password_confirm) {
         $message = "Las contraseñas no coinciden.";
         $message_type = "danger";
-        $is_valid_token = true; 
     } else {
         $hashed_password = md5($password);
         
-        $stmt_update = $conexion->prepare("UPDATE USUARIOS SET claveUsuario = ?, tokenRecuperacion = NULL WHERE codUsuario = ?");
-        $stmt_update->bind_param("si", $hashed_password, $id);
+        $stmt_update = $conexion->prepare("UPDATE USUARIOS SET claveUsuario = ?, tokenRecuperacion = NULL WHERE codUsuario = ? AND tokenRecuperacion = ?");
+        $stmt_update->bind_param("sis", $hashed_password, $user_id, $token);
         
-        if ($stmt_update->execute()) {
+        if ($stmt_update->execute() && $stmt_update->affected_rows === 1) {
             $message = "Contraseña actualizada exitosamente.";
             $message_type = "success";
             $is_valid_token = false; 
+        } elseif ($stmt_update->errno === 0) {
+            $message = "El enlace de recuperación es inválido o ya expiró.";
+            $message_type = "danger";
+            $is_valid_token = false;
         } else {
             $message = "Ocurrió un error al intentar cambiar la contraseña.";
             $message_type = "danger";
@@ -84,8 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['password'])) {
                 <?php endif; ?>
 
                 <?php if ($is_valid_token): ?>
-                    <form action="restablecer.php?token=<?= $token; ?>" method="POST">
-                        <input type="hidden" name="user_id" value="<?= $user_id; ?>">
+                    <form action="restablecer.php?token=<?= htmlspecialchars(urlencode($token), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>" method="POST">
                         <div class="mb-3">
                             <label for="password" class="form-label">Nueva contraseña <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">(campo obligatorio)</span></label>
                             <div class="input-group">
