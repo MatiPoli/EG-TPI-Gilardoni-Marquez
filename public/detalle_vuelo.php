@@ -10,7 +10,9 @@ if ($idVuelo > 0) {
                    p.descuentoPromocion, p.descripcionPromocion
             FROM VUELOS v
             INNER JOIN AEROLINEAS a ON v.codAerolinea = a.codAerolinea
-            LEFT JOIN PROMOCIONES p ON a.codAerolinea = p.codAerolinea AND p.estadoPromocion = 'aprobada'
+            LEFT JOIN PROMOCIONES p ON p.codAerolinea = a.codAerolinea AND p.codPromocion = (SELECT MAX(p_activa.codPromocion)
+                FROM PROMOCIONES p_activa WHERE p_activa.codAerolinea = a.codAerolinea
+                AND p_activa.estadoPromocion = 'aprobada')
             WHERE v.codVuelo = ?";
 
     $stmt = $conexion->prepare($sql);

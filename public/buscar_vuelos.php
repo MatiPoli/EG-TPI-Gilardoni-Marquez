@@ -57,9 +57,12 @@ $total_paginas = ceil($total_registros / $limite);
 $sql = "SELECT v.*, a.nombreAerolinea, p.descuentoPromocion, p.descripcionPromocion
         FROM VUELOS v
         INNER JOIN AEROLINEAS a ON v.codAerolinea = a.codAerolinea
-        LEFT JOIN PROMOCIONES p ON a.codAerolinea = p.codAerolinea AND p.estadoPromocion = 'aprobada'
+        LEFT JOIN PROMOCIONES p ON p.codAerolinea = a.codAerolinea
+            AND p.codPromocion = (SELECT MAX(p_activa.codPromocion)
+            FROM PROMOCIONES p_activa WHERE p_activa.codAerolinea = a.codAerolinea
+            AND p_activa.estadoPromocion = 'aprobada')
         $where_sql
-        ORDER BY v.fechaSalidaVuelo ASC, v.horaSalidaVuelo ASC
+        ORDER BY v.fechaSalidaVuelo ASC, v.horaSalidaVuelo ASC, v.codVuelo ASC
         LIMIT $limite OFFSET $offset";
 
 $stmt = $conexion->prepare($sql);
