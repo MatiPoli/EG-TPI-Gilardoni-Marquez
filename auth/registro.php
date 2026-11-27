@@ -45,14 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $message_type = "danger";
         } else {
             $hashed_password = md5($password);
+            $activation_token = bin2hex(random_bytes(32));
             
-            $stmt_insert = $conexion->prepare("INSERT INTO USUARIOS (nombreUsuario, claveUsuario, tipoUsuario, emailUsuario, telefonoUsuario) VALUES (?, ?, ?, ?, ?)");
-            $stmt_insert->bind_param("sssss", $name, $hashed_password, $account_type, $email, $phone);
+            $stmt_insert = $conexion->prepare("INSERT INTO USUARIOS (nombreUsuario, claveUsuario, tipoUsuario, emailUsuario, telefonoUsuario, tokenActivacion, tokenActivacionExpira) VALUES (?, ?, ?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 1 DAY))");
+            $stmt_insert->bind_param("ssssss", $name, $hashed_password, $account_type, $email, $phone, $activation_token);
             
             if ($stmt_insert->execute()) {
-                $new_id = $conexion->insert_id;
-                $hash = md5($email . $new_id);
-                $validation_link = "$app_url/tpi//auth/validar.php?id=$new_id&hash=$hash"; 
+                $validation_link = "$app_url/tpi/auth/validar.php?token=" . urlencode($activation_token);
 
                 $subject = "Valida tu cuenta en ViajAir";
 
@@ -79,14 +78,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             </p>
 
                             <div style='text-align: center; margin: 30px 0;'>
-                                <a href='$validation_link'
+                                <a href='" . htmlspecialchars($validation_link, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "'
                                 style='display: inline-block; padding: 12px 24px; background-color: #3459e6; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;'>
                                     Validar mi cuenta
                                 </a>
                             </div>
 
                             <p style='font-size: 14px; color: #6c757d;'>
-                                Si no creaste una cuenta en ViajAir, puedes ignorar este correo.
+                                Si no creaste una cuenta en ViajAir, puedes ignorar este correo. El enlace de activación expirará en 24 horas.
                             </p>
                         </div>
                     </body>

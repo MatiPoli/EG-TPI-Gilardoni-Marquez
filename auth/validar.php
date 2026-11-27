@@ -6,34 +6,23 @@ require '../includes/header.php';
 $message = "Enlace no válido.";
 $message_type = "danger";
 
-if (isset($_GET['id']) && isset($_GET['hash'])) {
-    $id = $_GET['id'];
-    $hash = $_GET['hash'];
+if (isset($_GET['token']) && is_string($_GET['token']) && $_GET['token'] !== '') {
+    $activation_token = $_GET['token'];
+    $stmt_update = $conexion->prepare(
+        "UPDATE USUARIOS SET estadoUsuario = 'activo', tokenActivacion = NULL, tokenActivacionExpira = NULL
+         WHERE tokenActivacion = ? AND tokenActivacionExpira > NOW() AND estadoUsuario = 'pendiente' AND tipoUsuario = 'usuario'"
+    );
+    $stmt_update->bind_param("s", $activation_token);
 
-    $stmt = $conexion->prepare("SELECT emailUsuario, estadoUsuario FROM USUARIOS WHERE codUsuario = ?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows === 1) {
-        $user = $result->fetch_assoc();
-        $real_hash = md5($user['emailUsuario'] . $id);
-        
-        if ($hash === $real_hash) {
-            if ($user['estadoUsuario'] === 'pendiente') {
-                $stmt_update = $conexion->prepare("UPDATE USUARIOS SET estadoUsuario = 'activo' WHERE codUsuario = ?");
-                $stmt_update->bind_param("i", $id);
-                if ($stmt_update->execute()) {
-                    $message = "Cuenta validada exitosamente.";
-                    $message_type = "success";
-                } else {
-                    $message = "Ocurrió un error al activar tu cuenta.";
-                }
-            } else {
-                $message = "Esta cuenta ya ha sido validada previamente.";
-                $message_type = "info";
-            }
-        }
+    if (!$stmt_update->execute()) {
+        $message = "Ocurrió un error al activar tu cuenta.";
+        $message_type = "danger";
+    } elseif ($stmt_update->affected_rows === 1) {
+        $message = "Cuenta validada exitosamente.";
+        $message_type = "success";
+    } else {
+        $message = "El enlace de activación es inválido, venció o ya fue usado.";
+        $message_type = "danger";
     }
 }
 ?>
