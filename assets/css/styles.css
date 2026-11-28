@@ -7,16 +7,12 @@ html, body {
     overflow-x: clip;
 }
 
-a:not(.nav-link,.btn,.list-group-item):visited {
+a:not(.nav-link,.btn,.list-group-item,.page-link,.navbar-brand,.dropdown-item,.card-link,.breadcrumb a):visited {
   color: #a90dfd;
 }
 
-a:hover {
+a:not(.nav-link,.btn,.list-group-item,.page-link,.navbar-brand,.dropdown-item,.card-link,.breadcrumb a):hover {
   color: #0a58ca;
-}
-
-a:visited {
-  color: inherit;
 }
 
 .saltar-contenido {

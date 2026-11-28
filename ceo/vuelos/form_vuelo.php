@@ -9,19 +9,29 @@ $id = $_SERVER['REQUEST_METHOD'] === 'POST'
 $id = ($id && $id > 0) ? $id : 0;
 $codAerolinea = (int) $_SESSION['codAerolinea'];
 
-if ($id > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+if ($id > 0) {
     $stmt = $conexion->prepare("SELECT * FROM VUELOS WHERE codVuelo = ? AND codAerolinea = ?");
     $stmt->bind_param("ii", $id, $codAerolinea);
     $stmt->execute();
     $data = $stmt->get_result()->fetch_assoc();
     
     if ($data) {
-        $origen = $data['origenVuelo'];
-        $destino = $data['destinoVuelo'];
-        $fechaSalida = $data['fechaSalidaVuelo'];
-        $horaSalida = substr($data['horaSalidaVuelo'], 0, 5);
-        $precio = $data['precioVuelo'];
-        $asientosDisponibles = $data['asientosDisponibles'];
+        $fechaHoraSalida = strtotime(
+            $data['fechaSalidaVuelo'] . ' ' . $data['horaSalidaVuelo']
+        );
+        if ($fechaHoraSalida === false || $fechaHoraSalida <= time()) {
+            header("Location: abm_vuelos.php");
+            exit();
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $origen = $data['origenVuelo'];
+            $destino = $data['destinoVuelo'];
+            $fechaSalida = $data['fechaSalidaVuelo'];
+            $horaSalida = substr($data['horaSalidaVuelo'], 0, 5);
+            $precio = $data['precioVuelo'];
+            $asientosDisponibles = $data['asientosDisponibles'];
+        }
     } else {
         header("Location: abm_vuelos.php");
         exit();
